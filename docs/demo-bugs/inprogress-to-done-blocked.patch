@@ -1,0 +1,13 @@
+diff --git a/src/GoalTracker.Api/Domain/GoalStatusTransitions.cs b/src/GoalTracker.Api/Domain/GoalStatusTransitions.cs
+index 93e8a9c..b62466b 100644
+--- a/src/GoalTracker.Api/Domain/GoalStatusTransitions.cs
++++ b/src/GoalTracker.Api/Domain/GoalStatusTransitions.cs
+@@ -12,7 +12,7 @@ public static class GoalStatusTransitions
+     private static readonly Dictionary<GoalStatus, GoalStatus[]> Allowed = new()
+     {
+         [GoalStatus.Planned] = [GoalStatus.InProgress, GoalStatus.Done, GoalStatus.Missed],
+-        [GoalStatus.InProgress] = [GoalStatus.Done, GoalStatus.Missed],
++        [GoalStatus.InProgress] = [GoalStatus.Missed],
+         [GoalStatus.Done] = [],
+         [GoalStatus.Missed] = [],
+     };

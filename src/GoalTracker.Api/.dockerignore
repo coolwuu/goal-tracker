@@ -1,0 +1,12 @@
+# Build context for the api image is this folder (compose: build ./src/GoalTracker.Api),
+# so the .dockerignore must live HERE — a repo-root one does not apply.
+# Keep the host's bin/obj out of the image, otherwise a stale obj/project.assets.json
+# breaks `dotnet publish --no-restore` inside the container.
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+Dockerfile
+.dockerignore

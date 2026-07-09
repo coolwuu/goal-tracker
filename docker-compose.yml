@@ -1,0 +1,42 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: Your_strong_Pass123
+      MSSQL_PID: Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - goaltracker-db-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./src/GoalTracker.Api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__GoalTracker: "Server=db,1433;Database=GoalTracker;User Id=sa;Password=Your_strong_Pass123;TrustServerCertificate=True;Encrypt=False"
+    ports:
+      - "8080:8080"
+
+  # Vue 3 SPA, built and served by nginx; nginx proxies /api -> api:8080.
+  # "See it run": `docker compose up`            -> app at http://localhost:5173
+  # Hands-on with hot reload: `docker compose up db api`, then
+  #   `cd web && npm run dev`  (Vite dev server takes 5173, proxies /api to :8080).
+  web:
+    build: ./web
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+
+volumes:
+  goaltracker-db-data:

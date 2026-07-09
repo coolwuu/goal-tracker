@@ -1,0 +1,31 @@
+## .NET build artifacts
+bin/
+obj/
+out/
+
+## Rider / VS / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+## Test results
+[Tt]est[Rr]esult*/
+*.trx
+coverage.cobertura.xml
+coverage/
+
+## Node / Vite (web/)
+node_modules/
+dist/
+npm-debug.log*
+yarn-error.log*
+*.local
+
+## Claude Code hook runtime artifacts (keep settings/hooks/skills, ignore logs)
+.claude/change-audit.log
+
+## OS cruft
+.DS_Store
+Thumbs.db
