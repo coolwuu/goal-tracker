@@ -5,9 +5,9 @@ Dev Workflow* workshop. Teams have members, members set daily goals, goals move
 through a status lifecycle, and progress is logged as check-ins.
 
 It's deliberately small but production-shaped: a real .NET 8 API, a Vue 3 SPA, a
-spec-driven workflow (OpenSpec), a `CLAUDE.md` knowledge base, and guardrail
-hooks — so you can practice the whole **spec → build → verify** loop on something
-that behaves like real work.
+spec-driven workflow you drive from **Spectra** (backed by OpenSpec files), a
+`CLAUDE.md` knowledge base, and guardrail hooks — so you can practice the whole
+**spec → build → verify** loop on something that behaves like real work.
 
 ## Quick start
 
@@ -57,16 +57,21 @@ CLAUDE.md              the knowledge base — read it first
 docs/                  coding conventions, UX brief, demo-bug patch
 ```
 
-## The workflow
+## The workflow — driven from Spectra
 
-This repo is meant to be driven with a spec-first loop:
+This repo is built to be driven from **Spectra**, a desktop app that gives you a
+visual, spec-first flow so you never memorize commands:
 
-1. **discuss** the requirement → 2. **propose** a change (`openspec/changes/…`) →
-3. **apply** it in code → 4. **verify** against the acceptance checks →
-5. **archive** the change back into the specs.
+1. **discuss** the requirement → 2. **propose** a change → 3. **apply** it in code →
+4. **ingest** the results → 5. **archive** the change back into the specs.
 
-In Claude Code: `/opsx:new` → `/opsx:continue` → `/opsx:apply` → `/opsx:verify` →
-`/opsx:archive`. Or drive the same OpenSpec files from the **Spectra** desktop app.
+Under the hood Spectra writes plain **OpenSpec** files in `openspec/` — `specs/` (current
+truth), `changes/` (the in-progress proposal + tasks), `changes/archive/` (shipped history) —
+so intent stays agent-readable, but you drive everything from the app.
+
+> Power users can drive the same OpenSpec files from the CLI instead — in Claude Code
+> `/opsx:new → /opsx:continue → /opsx:apply → /opsx:verify → /opsx:archive` — but the
+> workshop leads with Spectra.
 
 See [`CLAUDE.md`](CLAUDE.md) for architecture, conventions, and the domain glossary,
 and [`docs/coding-conventions.md`](docs/coding-conventions.md) for the detailed coding rules.
