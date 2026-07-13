@@ -1,3 +1,32 @@
+<!-- SPECTRA:START v1.0.2 -->
+
+# Spectra Instructions
+
+This project uses Spectra for Spec-Driven Development(SDD). Specs live in `openspec/specs/`, change proposals in `openspec/changes/`.
+
+## Use `/spectra-*` skills when:
+
+- A discussion needs structure before coding → `/spectra-discuss`
+- User wants to plan, propose, or design a change → `/spectra-propose`
+- Tasks are ready to implement → `/spectra-apply`
+- There's an in-progress change to continue → `/spectra-ingest`
+- User asks about specs or how something works → `/spectra-ask`
+- Implementation is done → `/spectra-archive`
+- Commit only files related to a specific change → `/spectra-commit`
+
+## Workflow
+
+discuss? → propose → apply ⇄ ingest → archive
+
+- `discuss` is optional — skip if requirements are clear
+- Requirements change mid-work? Plan mode → `ingest` → resume `apply`
+
+## Parked Changes
+
+Changes can be parked — temporarily moved out of `openspec/changes/`. Parked changes won't appear in `spectra list` but can be found with `spectra list --parked`. To restore: `spectra unpark <name>`. The `/spectra-apply` and `/spectra-ingest` skills handle parked changes automatically.
+
+<!-- SPECTRA:END -->
+
 # CLAUDE.md — Goal Tracker
 
 > The knowledge base for this repo. Read it before you write code — it's the
@@ -63,9 +92,9 @@ Target framework is `net8.0`; `global.json` pins the SDK with `rollForward: late
 
 ## Conventions — quick reference
 
-> 詳細規則見 [docs/coding-conventions.md](docs/coding-conventions.md)。**實作前請閱讀該檔。**
+> See [docs/coding-conventions.md](docs/coding-conventions.md) for the detailed rules. **Read that file before implementing.**
 
-| 類別 | 規則 |
+| Category | Rule |
 |------|------|
 | IDs | `Guid` (`UNIQUEIDENTIFIER`), app-generated `= Guid.NewGuid()`, passed into the SP, never DB-generated |
 | Timestamps | `CreatedOn`/`ModifiedOn` written **inside the SP** via `SYSUTCDATETIME()`. Never `GETDATE()` / `DateTime.Now` |

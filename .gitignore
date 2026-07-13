@@ -29,3 +29,5 @@ yarn-error.log*
 ## OS cruft
 .DS_Store
 Thumbs.db
+.spectra/
+openspec/.vector-search.db*
